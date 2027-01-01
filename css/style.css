@@ -3312,3 +3312,47 @@ ol {
  .hero-ecosystem .ecosystem-node-copy{font-size:.61rem;line-height:1.35}
  .hero-ecosystem .ecosystem-caption{font-size:.48rem;letter-spacing:.1em}
 }
+
+
+/* FINAL HERO FIX: keep the HTML brand and service cards visible even if WebGL initializes. */
+.hero-ecosystem.webgl-ready > .hero-3d-canvas{display:none!important}
+.hero-ecosystem.webgl-ready > .ecosystem-core{display:flex!important}
+.hero-ecosystem.webgl-ready > .ecosystem-node{display:flex!important}
+.hero-ecosystem.webgl-ready > .ecosystem-orbit{display:block!important}
+.hero-ecosystem.webgl-ready > .ecosystem-caption{display:block!important}
+.hero-ecosystem.webgl-ready .ecosystem-core{
+  background:linear-gradient(145deg,#0B1B32 0%,#142F50 55%,#071426 100%)!important;
+  border:1px solid rgba(164,207,248,.9)!important;
+  box-shadow:0 24px 58px rgba(0,0,0,.48),0 0 0 6px rgba(55,139,213,.16),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+.hero-ecosystem.webgl-ready .ecosystem-core img{
+  width:94%!important;height:94%!important;object-fit:contain!important;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.28));
+}
+.hero-ecosystem.webgl-ready .ecosystem-node{
+  min-height:112px!important;
+  padding:18px 20px!important;
+  background:linear-gradient(145deg,#102A49 0%,#071629 100%)!important;
+  border:1px solid rgba(133,190,239,.78)!important;
+}
+.hero-ecosystem.webgl-ready .ecosystem-node-title{
+  font-size:clamp(1rem,1.45vw,1.25rem)!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+}
+.hero-ecosystem.webgl-ready .ecosystem-node-copy{
+  font-size:clamp(.78rem,1vw,.92rem)!important;
+  line-height:1.45!important;
+  color:#E7F1FC!important;
+}
+.hero-ecosystem.webgl-ready .ecosystem-node-kicker{
+  font-size:clamp(.58rem,.75vw,.7rem)!important;
+  letter-spacing:.09em!important;
+  color:#9FD0FF!important;
+}
+@media(max-width:600px){
+ .hero-ecosystem.webgl-ready .ecosystem-node{min-height:94px!important;padding:12px 13px!important}
+ .hero-ecosystem.webgl-ready .ecosystem-node-title{font-size:.82rem!important}
+ .hero-ecosystem.webgl-ready .ecosystem-node-copy{font-size:.68rem!important}
+ .hero-ecosystem.webgl-ready .ecosystem-node-kicker{font-size:.5rem!important}
+}
