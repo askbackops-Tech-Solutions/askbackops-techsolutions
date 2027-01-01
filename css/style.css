@@ -3079,3 +3079,45 @@ ol {
 @keyframes service-invite-pulse{0%,100%{box-shadow:0 0 0 0 rgba(42,126,190,0)}50%{box-shadow:0 0 0 7px rgba(42,126,190,.12)}}
 @media(max-width:760px){.service-explore-cue{align-items:flex-start;gap:10px;padding:12px}.service-explore-action{display:none}.service-explore-cue small{font-size:.78rem}.service-toggle-hint{font-size:.59rem;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.services .service-accordion:first-child .service-toggle-indicator{animation:none}}
+
+/* Normalize featured service rows so all seven accordion headers share one compact size. */
+.services .service-accordion.service-core{
+  grid-column:auto;
+  min-height:0;
+  padding:0;
+  border-color:#DCE4EE;
+  background:linear-gradient(145deg,#fff,#F8FAFD);
+  box-shadow:0 8px 24px rgba(15,32,58,.045);
+}
+.services .service-accordion.service-core::before{display:none}
+.services .service-accordion.service-core .service-toggle{padding:22px 27px}
+.services .service-accordion.service-core .service-top{
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:0;
+}
+.services .service-accordion.service-core .service-top .icon{
+  width:39px;
+  height:39px;
+  margin-left:auto;
+}
+.services .service-accordion.service-core .service-toggle-copy h3{
+  max-width:none;
+  margin:0 0 5px;
+  font-size:clamp(1.08rem,2.1vw,1.35rem);
+}
+.services .service-accordion.service-core .service-toggle-copy p{
+  max-width:790px;
+  margin:0;
+  font-size:.9rem;
+  line-height:1.65;
+}
+.services .service-accordion.service-core:hover{
+  transform:none;
+  border-color:#B9CDE3;
+  box-shadow:0 13px 30px rgba(15,32,58,.075);
+}
+@media(max-width:760px){
+  .services .service-accordion.service-core .service-toggle{padding:19px 18px}
+}
