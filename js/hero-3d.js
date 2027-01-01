@@ -24,7 +24,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34,w/h,.1,100);
-    camera.position.set(0,0,11.4);
+    camera.position.set(0,0,10.8);
     scene.add(new THREE.AmbientLight(0xc9ddf5,1.65));
     var key = new THREE.PointLight(0x369bff,32,20); key.position.set(-3.8,4.4,5.5); scene.add(key);
     var rim = new THREE.PointLight(0x9bcfff,24,18); rim.position.set(4,-3,-1); scene.add(rim);
@@ -34,13 +34,13 @@
     var metal = new THREE.MeshPhysicalMaterial({color:0x16395f,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.16,emissive:0x061a32,emissiveIntensity:.55});
     var faceMat = new THREE.MeshPhysicalMaterial({color:0x0b2340,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.14,emissive:0x09294a,emissiveIntensity:.32});
     var core = new THREE.Group(); world.add(core);
-    core.add(new THREE.Mesh(new THREE.BoxGeometry(3.92,1.48,.30),metal));
-    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(3.80,1.36,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
+    core.add(new THREE.Mesh(new THREE.BoxGeometry(4.42,1.58,.34),metal));
+    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(4.30,1.46,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
 
     var tex = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true;
-    var logo = new THREE.Mesh(new THREE.PlaneGeometry(3.62,3.62/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
+    var logo = new THREE.Mesh(new THREE.PlaneGeometry(4.12,4.12/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
     logo.position.z=.198; core.add(logo);
     var halo = new THREE.Mesh(new THREE.TorusGeometry(2.04,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
     halo.scale.y=.39; halo.position.z=-.02; core.add(halo);
