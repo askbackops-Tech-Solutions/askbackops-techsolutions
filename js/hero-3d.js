@@ -26,7 +26,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34, host.clientWidth / host.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 10.8);
+    camera.position.set(0, 0, 10.1);
 
     scene.add(new THREE.AmbientLight(0xc8ddf5, 1.45));
     var key = new THREE.PointLight(0x6db8ff, 24, 18);
@@ -63,10 +63,10 @@
     // Central glass-metal frame with the original, unmodified brand lockup.
     var core = new THREE.Group();
     world.add(core);
-    var frame = new THREE.Mesh(new THREE.BoxGeometry(3.82, 1.48, 0.18), metal);
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(4.15, 1.62, 0.2), metal);
     core.add(frame);
     var face = new THREE.Mesh(
-      new THREE.BoxGeometry(3.72, 1.38, 0.04),
+      new THREE.BoxGeometry(4.05, 1.52, 0.045),
       new THREE.MeshPhysicalMaterial({ color: 0xf7faff, metalness: 0.12, roughness: 0.24, clearcoat: 1 })
     );
     face.position.z = 0.115;
@@ -79,32 +79,30 @@
     logoTexture.magFilter = THREE.LinearFilter;
     logoTexture.generateMipmaps = true;
     var logo = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.52, 3.52 / (1100 / 361)),
+      new THREE.PlaneGeometry(3.88, 3.88 / (1100 / 361)),
       new THREE.MeshBasicMaterial({ map: logoTexture, transparent: true, toneMapped: false })
     );
-    logo.position.z = 0.145;
+    logo.position.z = 0.155;
     core.add(logo);
 
     // Crisp label panels: their text is rendered to canvas, not approximated with icons.
     function labelTexture(title, subtitle) {
       var canvas = document.createElement("canvas");
-      canvas.width = 2048; canvas.height = 960;
+      canvas.width = 2048; canvas.height = 1024;
       var ctx = canvas.getContext("2d");
-      var grad = ctx.createLinearGradient(0, 0, 2048, 960);
+      var grad = ctx.createLinearGradient(0, 0, 2048, 1024);
       grad.addColorStop(0, "#173b62"); grad.addColorStop(1, "#091a30");
       ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.roundRect(20, 20, 2008, 920, 68); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(20, 20, 2008, 984, 68); ctx.fill();
       ctx.strokeStyle = "rgba(178,215,250,.78)"; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.roundRect(22, 22, 2004, 916, 66); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(22, 22, 2004, 980, 66); ctx.stroke();
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#bfe0ff"; ctx.font = "700 68px Arial";
-      ctx.fillText("BACK OPS  /  CONNECTED SUPPORT", 116, 210, 1800);
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 116px Arial";
-      ctx.fillText(title, 116, 476, 1800);
-      ctx.fillStyle = "#d7e5f5"; ctx.font = "400 72px Arial";
-      ctx.fillText(subtitle, 116, 640, 1800);
-      ctx.fillStyle = "#58b0ff"; ctx.fillRect(116, 756, 280, 14);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 174px Arial";
+      ctx.fillText(title, 116, 455, 1800);
+      ctx.fillStyle = "#d7e5f5"; ctx.font = "600 104px Arial";
+      ctx.fillText(subtitle, 116, 690, 1800);
+      ctx.fillStyle = "#58b0ff"; ctx.fillRect(116, 790, 320, 16);
       var texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -125,15 +123,15 @@
       var group = new THREE.Group();
       group.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
       var panel = new THREE.Mesh(
-        new THREE.BoxGeometry(1.92, 0.94, 0.13),
+        new THREE.BoxGeometry(2.12, 1.08, 0.15),
         new THREE.MeshPhysicalMaterial({ color: spec.color, metalness: 0.48, roughness: 0.3, clearcoat: 1 })
       );
       group.add(panel);
       var label = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.86, 0.88),
+        new THREE.PlaneGeometry(2.06, 1.02),
         new THREE.MeshBasicMaterial({ map: labelTexture(spec.title, spec.sub), toneMapped: false })
       );
-      label.position.z = 0.071;
+      label.position.z = 0.081;
       group.add(label);
       var bead = new THREE.Mesh(new THREE.SphereGeometry(0.055, 18, 14), new THREE.MeshBasicMaterial({ color: spec.color }));
       bead.position.set(0.62, 0.43, 0.1);
@@ -200,18 +198,18 @@
       var t = clock.getElapsedTime();
       pointerX += (targetX - pointerX) * 0.035;
       pointerY += (targetY - pointerY) * 0.035;
-      world.rotation.y = pointerX * 0.65 + Math.sin(t * 0.22) * 0.018 + scrollProgress * 0.08;
-      world.rotation.x = pointerY * 0.65 + Math.cos(t * 0.18) * 0.009 - scrollProgress * 0.04;
-      world.rotation.z = Math.sin(t * 0.13) * 0.01 + scrollProgress * 0.035;
+      world.rotation.y = 0;
+      world.rotation.x = 0;
+      world.rotation.z = 0;
       core.position.y = Math.sin(t * 0.75) * 0.018;
       nodes.forEach(function (node, i) {
         node.position.y = specs[i].pos[1] + Math.sin(t * 0.7 + i * 1.4) * 0.045;
-        node.rotation.y = Math.sin(t * 0.35 + i) * 0.006;
+        node.rotation.y = 0;
       });
       orbitA.rotation.z += 0.00055;
       orbitB.rotation.x += 0.00035;
       particles.rotation.y = t * 0.012;
-      camera.position.z = 10.8 + scrollProgress * 0.12;
+      camera.position.z = 10.1 + scrollProgress * 0.08;
       renderer.render(scene, camera);
     }
     animate();
