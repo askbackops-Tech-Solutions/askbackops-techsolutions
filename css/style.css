@@ -2977,3 +2977,8 @@ ol {
   .hero-ecosystem,.ecosystem-node,.challenge-card,.service-visual { transition: none; }
   .challenge-card:hover { transform: none; }
 }
+
+/* Keep the right-hand interactive scene at its intended grid width. */
+.hero-inner > .hero-ecosystem {
+  max-width: 530px;
+}
