@@ -1,238 +1,104 @@
 /*
- * Back Ops & Tech Solutions — interactive 3D brand ecosystem.
- * Three.js is loaded as a small ES module from jsDelivr. If WebGL or the CDN
- * is unavailable, the existing CSS-built hero remains visible as a fallback.
- * The official logo is loaded as an unchanged image texture on a flat plane.
+ * Back Ops & Tech Solutions — unified interactive 3D brand ecosystem.
+ * All five panels are rendered in one Three.js scene. The official logo is
+ * used as an unchanged image texture.
  */
 (async function () {
   "use strict";
   var host = document.querySelector("[data-tilt-scene]");
-  if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setupScrollStory();
-    return;
-  }
-
+  if (!host) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
     var THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
-    var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
-    renderer.setSize(host.clientWidth, host.clientHeight, false);
+    var w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
+    var renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w,h,false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.22;
     renderer.domElement.className = "hero-3d-canvas";
-    renderer.domElement.setAttribute("aria-label", "Three-dimensional interactive model connecting digital marketing, marketplace management, local SEO and business operations.");
     host.appendChild(renderer.domElement);
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(34, host.clientWidth / host.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 10.1);
+    var camera = new THREE.PerspectiveCamera(34,w/h,.1,100);
+    camera.position.set(0,0,10.8);
+    scene.add(new THREE.AmbientLight(0xc9ddf5,1.65));
+    var key = new THREE.PointLight(0x369bff,32,20); key.position.set(-3.8,4.4,5.5); scene.add(key);
+    var rim = new THREE.PointLight(0x9bcfff,24,18); rim.position.set(4,-3,-1); scene.add(rim);
+    var cyan = new THREE.PointLight(0x27d7ef,13,13); cyan.position.set(0,2.8,2.5); scene.add(cyan);
+    var world = new THREE.Group(); scene.add(world);
 
-    scene.add(new THREE.AmbientLight(0xc8ddf5, 1.45));
-    var key = new THREE.PointLight(0x6db8ff, 24, 18);
-    key.position.set(-3.5, 4, 5);
-    scene.add(key);
-    var rim = new THREE.PointLight(0xdcecff, 17, 16);
-    rim.position.set(4, -2, -1);
-    scene.add(rim);
+    var metal = new THREE.MeshPhysicalMaterial({color:0x16395f,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.16,emissive:0x061a32,emissiveIntensity:.55});
+    var faceMat = new THREE.MeshPhysicalMaterial({color:0x0b2340,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.14,emissive:0x09294a,emissiveIntensity:.32});
+    var core = new THREE.Group(); world.add(core);
+    core.add(new THREE.Mesh(new THREE.BoxGeometry(4.25,1.58,.28),metal));
+    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(4.12,1.46,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
 
-    var world = new THREE.Group();
-    world.scale.setScalar(0.98);
-    scene.add(world);
+    var tex = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true;
+    var logo = new THREE.Mesh(new THREE.PlaneGeometry(3.92,3.92/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
+    logo.position.z=.198; core.add(logo);
+    var halo = new THREE.Mesh(new THREE.TorusGeometry(2.2,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
+    halo.scale.y=.39; halo.position.z=-.02; core.add(halo);
 
-    var metal = new THREE.MeshPhysicalMaterial({
-      color: 0x16395f, metalness: 0.72, roughness: 0.27,
-      clearcoat: 0.9, clearcoatRoughness: 0.2
-    });
-    var brightMetal = new THREE.MeshStandardMaterial({
-      color: 0x9fc9f0, metalness: 0.78, roughness: 0.22,
-      emissive: 0x102d4a, emissiveIntensity: 0.4
-    });
-
-    // Floating orbital framework.
-    var orbitA = new THREE.Mesh(new THREE.TorusGeometry(2.28, 0.018, 10, 180), brightMetal);
-    orbitA.rotation.set(1.02, 0.24, -0.28);
-    world.add(orbitA);
-    var orbitB = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.012, 8, 180), metal);
-    orbitB.rotation.set(0.28, 1.12, 0.42);
-    world.add(orbitB);
-    var orbitC = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.009, 8, 160), brightMetal);
-    orbitC.rotation.set(1.48, -0.35, 0.12);
-    world.add(orbitC);
-
-    // Central glass-metal frame with the original, unmodified brand lockup.
-    var core = new THREE.Group();
-    world.add(core);
-    var frame = new THREE.Mesh(new THREE.BoxGeometry(4.15, 1.62, 0.2), metal);
-    core.add(frame);
-    var face = new THREE.Mesh(
-      new THREE.BoxGeometry(4.05, 1.52, 0.045),
-      new THREE.MeshPhysicalMaterial({ color: 0xf7faff, metalness: 0.12, roughness: 0.24, clearcoat: 1 })
-    );
-    face.position.z = 0.115;
-    core.add(face);
-
-    var logoTexture = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
-    logoTexture.colorSpace = THREE.SRGBColorSpace;
-    logoTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    logoTexture.minFilter = THREE.LinearMipmapLinearFilter;
-    logoTexture.magFilter = THREE.LinearFilter;
-    logoTexture.generateMipmaps = true;
-    var logo = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.88, 3.88 / (1100 / 361)),
-      new THREE.MeshBasicMaterial({ map: logoTexture, transparent: true, toneMapped: false })
-    );
-    logo.position.z = 0.155;
-    core.add(logo);
-
-    // Crisp label panels: their text is rendered to canvas, not approximated with icons.
-    function labelTexture(title, subtitle) {
-      var canvas = document.createElement("canvas");
-      canvas.width = 2048; canvas.height = 1024;
-      var ctx = canvas.getContext("2d");
-      var grad = ctx.createLinearGradient(0, 0, 2048, 1024);
-      grad.addColorStop(0, "#173b62"); grad.addColorStop(1, "#091a30");
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.roundRect(20, 20, 2008, 984, 68); ctx.fill();
-      ctx.strokeStyle = "rgba(178,215,250,.78)"; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.roundRect(22, 22, 2004, 980, 66); ctx.stroke();
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 174px Arial";
-      ctx.fillText(title, 116, 455, 1800);
-      ctx.fillStyle = "#d7e5f5"; ctx.font = "600 104px Arial";
-      ctx.fillText(subtitle, 116, 690, 1800);
-      ctx.fillStyle = "#58b0ff"; ctx.fillRect(116, 790, 320, 16);
-      var texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.magFilter = THREE.LinearFilter;
-      texture.generateMipmaps = true;
-      return texture;
+    function labelTexture(title,subtitle,accent){
+      var c=document.createElement("canvas"); c.width=2048; c.height=1024;
+      var x=c.getContext("2d"), g=x.createLinearGradient(0,0,2048,1024);
+      g.addColorStop(0,"#183f67"); g.addColorStop(1,"#07182d");
+      x.fillStyle=g; x.beginPath(); x.roundRect(18,18,2012,988,74); x.fill();
+      x.strokeStyle=accent; x.lineWidth=12; x.beginPath(); x.roundRect(26,26,1996,972,68); x.stroke();
+      x.fillStyle=accent; x.fillRect(112,140,250,18);
+      x.textAlign="left"; x.textBaseline="alphabetic"; x.fillStyle="#fff";
+      x.font="800 252px Arial,sans-serif"; x.fillText(title,112,520,1810);
+      x.fillStyle="#e5f1ff"; x.font="600 142px Arial,sans-serif"; x.fillText(subtitle,112,735,1810);
+      var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+      t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter; t.generateMipmaps=true;
+      return t;
     }
 
-    var specs = [
-      { title: "DIGITAL MARKETING", sub: "Reach. Engage. Grow.", pos: [-2.22, 1.42, 0.25], color: 0x53a9ff },
-      { title: "MARKETPLACE", sub: "List. Manage. Convert.", pos: [2.22, 1.35, -0.15], color: 0x8fc5f5 },
-      { title: "LOCAL SEO", sub: "Be found nearby.", pos: [2.22, -1.42, 0.25], color: 0x66d2c2 },
-      { title: "OPERATIONS", sub: "Organized daily support.", pos: [-2.22, -1.35, -0.15], color: 0xc0d7f0 }
+    var specs=[
+      {title:"DIGITAL MARKETING",sub:"Social. Content. Advertising.",pos:[-2.72,1.66,.05],accent:"#38a8ff",glow:0x168fff},
+      {title:"MARKETPLACE",sub:"Facebook Marketplace. OfferUp.",pos:[2.72,1.66,-.12],accent:"#42d6c5",glow:0x20cdb7},
+      {title:"OPERATIONS",sub:"Inventory. Records. Admin.",pos:[-2.72,-1.66,-.12],accent:"#a9c8e8",glow:0x8cb9e8},
+      {title:"LOCAL SEO",sub:"Google profile. Local search.",pos:[2.72,-1.66,.05],accent:"#9d91ff",glow:0x8174ff}
     ];
-    var nodes = [];
-    specs.forEach(function (spec) {
-      var group = new THREE.Group();
-      group.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-      var panel = new THREE.Mesh(
-        new THREE.BoxGeometry(2.12, 1.08, 0.15),
-        new THREE.MeshPhysicalMaterial({ color: spec.color, metalness: 0.48, roughness: 0.3, clearcoat: 1 })
-      );
-      group.add(panel);
-      var label = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.06, 1.02),
-        new THREE.MeshBasicMaterial({ map: labelTexture(spec.title, spec.sub), toneMapped: false })
-      );
-      label.position.z = 0.081;
-      group.add(label);
-      var bead = new THREE.Mesh(new THREE.SphereGeometry(0.055, 18, 14), new THREE.MeshBasicMaterial({ color: spec.color }));
-      bead.position.set(0.62, 0.43, 0.1);
-      group.add(bead);
-      world.add(group);
-      nodes.push(group);
-
-      var start = new THREE.Vector3(0, 0, 0);
-      var end = new THREE.Vector3(spec.pos[0], spec.pos[1], spec.pos[2]);
-      var curve = new THREE.QuadraticBezierCurve3(start, new THREE.Vector3(spec.pos[0] * 0.45, spec.pos[1] * 0.45, 0.65), end);
-      var link = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 48, 0.012, 6, false),
-        new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.65 })
-      );
-      world.add(link);
+    specs.forEach(function(s){
+      var n=new THREE.Group(); n.position.set(s.pos[0],s.pos[1],s.pos[2]);
+      var m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(s.glow),metalness:.58,roughness:.24,clearcoat:1,clearcoatRoughness:.18,emissive:new THREE.Color(s.glow),emissiveIntensity:.18});
+      n.add(new THREE.Mesh(new THREE.BoxGeometry(2.28,1.04,.2),m));
+      var label=new THREE.Mesh(new THREE.PlaneGeometry(2.20,.96),new THREE.MeshBasicMaterial({map:labelTexture(s.title,s.sub,s.accent),toneMapped:false}));
+      label.position.z=.106; n.add(label);
+      var light=new THREE.PointLight(s.glow,2.2,3.2); light.position.set(0,0,.5); n.add(light); world.add(n);
+      var side=s.pos[0]>0?1:-1, vert=s.pos[1]>0?1:-1;
+      var path=new THREE.QuadraticBezierCurve3(new THREE.Vector3(side*2.12,vert*.73,-.12),new THREE.Vector3(side*2.18,vert*1.05,-.25),new THREE.Vector3(side*1.62,vert*1.18,-.12));
+      world.add(new THREE.Mesh(new THREE.TubeGeometry(path,36,.012,8,false),new THREE.MeshBasicMaterial({color:s.glow,transparent:true,opacity:.82})));
     });
 
-    // A restrained field of metallic particles adds depth without visual clutter.
-    var particleCount = 150;
-    var particlePositions = new Float32Array(particleCount * 3);
-    for (var p = 0; p < particleCount; p++) {
-      particlePositions[p * 3] = (Math.random() - 0.5) * 7.8;
-      particlePositions[p * 3 + 1] = (Math.random() - 0.5) * 5.5;
-      particlePositions[p * 3 + 2] = (Math.random() - 0.5) * 2.8 - 0.8;
-    }
-    var particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-    var particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({
-      color: 0x9bcfff, size: 0.018, transparent: true, opacity: 0.55, sizeAttenuation: true
-    }));
-    world.add(particles);
+    var orbitalMat=new THREE.MeshStandardMaterial({color:0x8fc8f5,metalness:.8,roughness:.2,emissive:0x174b7c,emissiveIntensity:.65});
+    var orbitA=new THREE.Mesh(new THREE.TorusGeometry(3.45,.018,10,200),orbitalMat); orbitA.rotation.set(1.02,.2,-.28); world.add(orbitA);
+    var orbitB=new THREE.Mesh(new THREE.TorusGeometry(3.15,.012,8,200),orbitalMat); orbitB.rotation.set(.32,1.08,.38); world.add(orbitB);
+
+    var count=190, pos=new Float32Array(count*3);
+    for(var i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*8.2;pos[i*3+1]=(Math.random()-.5)*5.4;pos[i*3+2]=(Math.random()-.5)*2.5-.9;}
+    var pg=new THREE.BufferGeometry(); pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    var particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xb8dcff,size:.022,transparent:true,opacity:.72,sizeAttenuation:true})); world.add(particles);
 
     host.classList.add("webgl-ready");
-    var pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
-    var scrollProgress = 0;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.domElement.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var rect = host.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.16;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.12;
-    });
-    renderer.domElement.addEventListener("pointerleave", function () { targetX = 0; targetY = 0; });
-
-    function onScroll() {
-      var rect = host.getBoundingClientRect();
-      scrollProgress = Math.max(0, Math.min(1, (window.innerHeight * 0.72 - rect.top) / (window.innerHeight * 0.9)));
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    var resizeObserver = new ResizeObserver(function () {
-      var w = host.clientWidth, h = host.clientHeight;
-      if (!w || !h) return;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    });
-    resizeObserver.observe(host);
-
-    var clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      var t = clock.getElapsedTime();
-      pointerX += (targetX - pointerX) * 0.035;
-      pointerY += (targetY - pointerY) * 0.035;
-      world.rotation.y = 0;
-      world.rotation.x = 0;
-      world.rotation.z = 0;
-      core.position.y = Math.sin(t * 0.75) * 0.018;
-      nodes.forEach(function (node, i) {
-        node.position.y = specs[i].pos[1] + Math.sin(t * 0.7 + i * 1.4) * 0.045;
-        node.rotation.y = 0;
-      });
-      orbitA.rotation.z += 0.00055;
-      orbitB.rotation.x += 0.00035;
-      particles.rotation.y = t * 0.012;
-      camera.position.z = 10.1 + scrollProgress * 0.08;
-      renderer.render(scene, camera);
+    var px=0,py=0,tx=0,ty=0;
+    renderer.domElement.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*.12;ty=((e.clientY-r.top)/r.height-.5)*.09;});
+    renderer.domElement.addEventListener("pointerleave",function(){tx=0;ty=0;});
+    var clock=new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate); var t=clock.getElapsedTime();
+      if(!reduced){px+=(tx-px)*.035;py+=(ty-py)*.035;world.rotation.y=Math.sin(t*.22)*.025+px;world.rotation.x=Math.sin(t*.17)*.018+py;orbitA.rotation.z+=.0008;orbitB.rotation.x-=.00055;particles.rotation.y=t*.014;core.position.y=Math.sin(t*.8)*.025;}
+      renderer.render(scene,camera);
     }
     animate();
-  } catch (error) {
-    // Keep the original CSS illustration available as a resilient fallback.
-    console.warn("Interactive 3D hero unavailable; showing the lightweight fallback.", error);
-  }
-
-  setupScrollStory();
-
-  function setupScrollStory() {
-    var targets = document.querySelectorAll(".service, .challenge-card, .about-fact, .process-step, .industry-card");
-    if (!targets.length || !("IntersectionObserver" in window) ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.documentElement.classList.add("js-reveal-ready");
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-    targets.forEach(function (target) { observer.observe(target); });
+    var ro=new ResizeObserver(function(){var nw=host.clientWidth,nh=host.clientHeight;if(!nw||!nh)return;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);});
+    ro.observe(host);
+  } catch(err) {
+    console.warn("3D hero could not initialize; the HTML fallback remains visible.",err);
   }
 })();
