@@ -3168,3 +3168,92 @@ ol {
  .about-facts-description{font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){.about-fact{transition:none}.about-fact:hover{transform:none}}
+
+ 
+/* SITE-WIDE VISUAL POLISH / PASS 01
+   Quiet depth, varied section atmosphere and restrained technical detailing. */
+.challenges{
+  background:
+    radial-gradient(ellipse at 94% 8%,rgba(30,144,255,.075),transparent 27%),
+    radial-gradient(ellipse at 4% 92%,rgba(155,174,198,.11),transparent 24%),
+    linear-gradient(180deg,#F8FAFD 0%,#FFFFFF 100%);
+}
+.industries{
+  background:
+    radial-gradient(ellipse at 100% 52%,rgba(30,144,255,.055),transparent 30%),
+    linear-gradient(180deg,#FFFFFF 0%,#F7F9FC 100%);
+}
+.process{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(30,144,255,.07),transparent 34%),
+    linear-gradient(180deg,#F7F9FC 0%,#FFFFFF 100%);
+}
+.why{
+  background:
+    radial-gradient(ellipse at 0% 100%,rgba(30,144,255,.075),transparent 32%),
+    radial-gradient(ellipse at 100% 0%,rgba(172,188,208,.13),transparent 25%),
+    linear-gradient(135deg,#F8FAFD 0%,#FFFFFF 58%,#F5F8FC 100%);
+}
+.faq{
+  background:
+    radial-gradient(ellipse at 100% 10%,rgba(30,144,255,.055),transparent 28%),
+    linear-gradient(180deg,#FFFFFF 0%,#F7F9FC 100%);
+}
+.contact{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(30,144,255,.105),transparent 31%),
+    radial-gradient(ellipse at 0% 100%,rgba(170,187,208,.14),transparent 29%),
+    linear-gradient(145deg,#F7F9FC 0%,#FFFFFF 55%,#F5F8FC 100%);
+}
+.challenges,.industries,.process,.why,.faq,.contact{position:relative;isolation:isolate}
+.challenges>.container,.industries>.container,.process>.container,.why>.container,.faq>.container,.contact>.container{position:relative;z-index:1}
+.challenges::after,.industries::after,.process::after,.why::after,.faq::after,.contact::after{
+  position:absolute;z-index:0;right:clamp(18px,5vw,76px);top:clamp(28px,5vw,70px);
+  width:92px;height:92px;border:1px solid rgba(92,128,166,.12);border-radius:24px;
+  box-shadow:0 0 0 12px rgba(92,128,166,.025),0 0 0 25px rgba(92,128,166,.018);
+  content:"";pointer-events:none;transform:rotate(18deg)
+}
+.industries::after{top:auto;bottom:48px;right:4%;width:70px;height:70px;border-radius:50%;transform:none}
+.process::after{top:42%;right:3%;width:112px;height:112px;border-radius:50%;border-style:dashed;transform:none}
+.why::after{top:auto;bottom:40px;right:5%;width:80px;height:80px;border-radius:18px;transform:rotate(28deg)}
+.faq::after{top:34%;right:3%;width:58px;height:58px;border-radius:50%;transform:none}
+.contact::after{top:auto;bottom:55px;right:4%;width:104px;height:104px;border-radius:50%;border-color:rgba(30,144,255,.15);box-shadow:0 0 0 14px rgba(30,144,255,.025),0 0 0 29px rgba(30,144,255,.018);transform:none}
+.challenges-intro,.section-head,.why-head,.contact-info{position:relative}
+.challenges-intro::before,.section-head::before,.why-head::before,.contact-info::before{
+  display:block;width:42px;height:3px;margin-bottom:17px;border-radius:5px;
+  background:linear-gradient(90deg,#1E90FF,rgba(30,144,255,.12));content:""
+}
+.section-head .eyebrow,.challenges-intro .eyebrow,.why-head .eyebrow,.contact-info .eyebrow{margin-top:0}
+.challenge-card,.industry-card,.process-step,.about-fact{
+  border-color:rgba(181,195,213,.52);
+  box-shadow:0 10px 30px rgba(15,32,58,.045),inset 0 1px 0 rgba(255,255,255,.95)
+}
+.challenge-card:hover,.industry-card:hover,.process-step:hover{
+  border-color:rgba(87,139,190,.42);
+  box-shadow:0 18px 38px rgba(15,32,58,.085)
+}
+.steps li{position:relative}
+.steps li::before{
+  position:absolute;top:0;left:0;width:100%;height:1px;
+  background:linear-gradient(90deg,rgba(30,144,255,.5),rgba(170,188,209,.12) 72%,transparent);
+  content:""
+}
+.faq-list details{
+  border-color:rgba(181,195,213,.58);
+  box-shadow:0 7px 22px rgba(15,32,58,.035)
+}
+.faq-list details[open]{
+  border-color:rgba(91,143,194,.48);
+  box-shadow:0 13px 30px rgba(15,32,58,.065)
+}
+.contact-grid{position:relative}
+.contact-info{z-index:1}
+.contact .details>div{border-bottom-color:rgba(173,188,207,.38)}
+@media(max-width:760px){
+  .challenges::after,.industries::after,.process::after,.why::after,.faq::after,.contact::after{width:48px;height:48px;right:16px;opacity:.55}
+  .challenges-intro::before,.section-head::before,.why-head::before,.contact-info::before{margin-bottom:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .challenge-card,.industry-card,.process-step{transition:none}
+  .challenge-card:hover,.industry-card:hover,.process-step:hover{transform:none}
+}
