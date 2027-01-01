@@ -49,6 +49,28 @@
     });
   }
 
+
+  // ---- Lightweight pointer-responsive 3D business ecosystem ----
+  var ecosystem = document.querySelector("[data-tilt-scene]");
+  if (ecosystem && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var pointerFrame = 0;
+    ecosystem.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      var rect = ecosystem.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(function () {
+        ecosystem.style.setProperty("--pointer-x", (x * 8).toFixed(2) + "deg");
+        ecosystem.style.setProperty("--pointer-y", (y * -7).toFixed(2) + "deg");
+      });
+    });
+    ecosystem.addEventListener("pointerleave", function () {
+      ecosystem.style.setProperty("--pointer-x", "0deg");
+      ecosystem.style.setProperty("--pointer-y", "0deg");
+    });
+  }
+
   // ---- Current year in the footer ----
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
