@@ -1627,3 +1627,247 @@ ol {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =====================================================================
+   CREATIVE DIRECTION 2027 — PREMIUM CORPORATE + 3D HIGHLIGHTS
+   CSS-built orbital globe; original brand artwork remains unchanged.
+   ===================================================================== */
+
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 40%, rgba(48, 119, 207, .22), transparent 34%),
+    radial-gradient(ellipse at 8% 95%, rgba(92, 124, 169, .16), transparent 38%),
+    linear-gradient(118deg, #071020 0%, #0A1630 48%, #102747 100%);
+}
+
+/* Remove the oversized faded emblem watermark so it no longer competes
+   with the official logo or the main headline. */
+.hero::before {
+  display: none;
+}
+
+.hero-inner {
+  min-height: 590px;
+  padding-top: 76px;
+  padding-bottom: 88px;
+}
+
+/* The dimensional globe is generated entirely with CSS: no logo edits,
+   external image dependency, JavaScript library, or heavy 3D download. */
+.hero-inner::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 4%;
+  width: clamp(270px, 36vw, 440px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(211, 226, 246, .5);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 27%, rgba(255,255,255,.92) 0, rgba(203,220,240,.72) 3%, transparent 12%),
+    radial-gradient(ellipse at 35% 30%, rgba(135,185,238,.72) 0, rgba(67,120,184,.42) 18%, transparent 42%),
+    radial-gradient(ellipse at 68% 72%, rgba(12,35,68,.96) 0, rgba(8,23,47,.96) 42%, transparent 72%),
+    radial-gradient(circle at 42% 40%, #7395B8 0, #304F75 28%, #142B4C 58%, #09172D 78%);
+  box-shadow:
+    inset -28px -24px 48px rgba(0,0,0,.58),
+    inset 13px 12px 25px rgba(255,255,255,.2),
+    0 0 45px rgba(57,139,235,.2),
+    0 0 110px rgba(34,104,190,.14);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: orbital-glow 8s ease-in-out infinite alternate;
+}
+
+/* Silver orbital ellipse around the globe. */
+.hero-inner::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: -1%;
+  width: clamp(330px, 44vw, 535px);
+  height: clamp(135px, 18vw, 210px);
+  border: 1px solid rgba(218, 231, 247, .66);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 7px rgba(95, 155, 218, .045),
+    0 0 24px rgba(88, 164, 245, .2);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-28deg);
+}
+
+.hero-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-logo {
+  width: min(390px, 78%);
+  margin-bottom: 34px;
+  filter: drop-shadow(0 7px 20px rgba(0,0,0,.2));
+}
+
+.hero h1 {
+  max-width: 660px;
+  font-size: clamp(2.45rem, 4.6vw, 3.8rem);
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 570px;
+}
+
+.hero-actions {
+  gap: 14px;
+}
+
+.hero-strip {
+  position: relative;
+  z-index: 2;
+  background: rgba(4, 12, 27, .46);
+  border-top: 1px solid rgba(201, 216, 236, .14);
+  backdrop-filter: blur(12px);
+}
+
+/* More dimensional service panels, with restrained lift rather than
+   excessive movement or a repetitive template appearance. */
+.service {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(202, 214, 229, .82);
+  box-shadow: 0 12px 32px rgba(15, 32, 58, .055);
+  transition:
+    transform .32s cubic-bezier(.2,.75,.25,1),
+    box-shadow .32s ease,
+    border-color .32s ease;
+}
+
+.service::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1769D2, #8BC6FF, #C9CED6);
+  content: "";
+  opacity: .72;
+}
+
+.service:hover {
+  z-index: 1;
+  border-color: rgba(57, 133, 216, .42);
+  box-shadow: 0 22px 48px rgba(15, 32, 58, .13);
+  transform: translateY(-7px);
+}
+
+.service .icon {
+  filter: drop-shadow(0 5px 7px rgba(23, 105, 210, .16));
+}
+
+/* Subtle depth and motion for the hero globe. */
+@keyframes orbital-glow {
+  from {
+    filter: brightness(.94);
+    box-shadow:
+      inset -28px -24px 48px rgba(0,0,0,.58),
+      inset 13px 12px 25px rgba(255,255,255,.18),
+      0 0 38px rgba(57,139,235,.16),
+      0 0 90px rgba(34,104,190,.1);
+  }
+  to {
+    filter: brightness(1.08);
+    box-shadow:
+      inset -28px -24px 48px rgba(0,0,0,.54),
+      inset 13px 12px 25px rgba(255,255,255,.24),
+      0 0 58px rgba(57,139,235,.26),
+      0 0 125px rgba(34,104,190,.18);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    min-height: 0;
+    padding-top: 58px;
+    padding-bottom: 65px;
+  }
+
+  .hero-inner::after {
+    top: 53%;
+    right: -7%;
+    width: clamp(230px, 38vw, 330px);
+    opacity: .58;
+  }
+
+  .hero-inner::before {
+    top: 53%;
+    right: -12%;
+    width: clamp(285px, 46vw, 390px);
+    height: clamp(110px, 18vw, 155px);
+    opacity: .58;
+  }
+
+  .hero h1 {
+    max-width: 610px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-inner {
+    padding-top: 45px;
+    padding-bottom: 52px;
+  }
+
+  .hero-inner::after {
+    top: auto;
+    right: -78px;
+    bottom: 18px;
+    width: 230px;
+    opacity: .25;
+    transform: none;
+  }
+
+  .hero-inner::before {
+    top: auto;
+    right: -105px;
+    bottom: 57px;
+    width: 295px;
+    height: 112px;
+    opacity: .25;
+    transform: rotate(-28deg);
+  }
+
+  .hero-logo {
+    width: min(330px, 88%);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(2.15rem, 9vw, 3rem);
+  }
+
+  .hero-lead {
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner::after {
+    animation: none;
+  }
+
+  .service {
+    transition: none;
+  }
+}
