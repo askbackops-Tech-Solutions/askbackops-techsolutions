@@ -9,7 +9,7 @@
   if (!host) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
-    var THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
+    var THREE;\n    try { THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"); }\n    catch (primaryError) { THREE = await import("https://unpkg.com/three@0.160.1/build/three.module.js"); }
     var w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
     var renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -22,7 +22,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34,w/h,.1,100);
-    camera.position.set(0,0,10.8);
+    camera.position.set(0,0,11.4);
     scene.add(new THREE.AmbientLight(0xc9ddf5,1.65));
     var key = new THREE.PointLight(0x369bff,32,20); key.position.set(-3.8,4.4,5.5); scene.add(key);
     var rim = new THREE.PointLight(0x9bcfff,24,18); rim.position.set(4,-3,-1); scene.add(rim);
@@ -32,15 +32,15 @@
     var metal = new THREE.MeshPhysicalMaterial({color:0x16395f,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.16,emissive:0x061a32,emissiveIntensity:.55});
     var faceMat = new THREE.MeshPhysicalMaterial({color:0x0b2340,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.14,emissive:0x09294a,emissiveIntensity:.32});
     var core = new THREE.Group(); world.add(core);
-    core.add(new THREE.Mesh(new THREE.BoxGeometry(4.25,1.58,.28),metal));
-    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(4.12,1.46,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
+    core.add(new THREE.Mesh(new THREE.BoxGeometry(3.92,1.48,.30),metal));
+    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(3.80,1.36,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
 
     var tex = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true;
-    var logo = new THREE.Mesh(new THREE.PlaneGeometry(3.92,3.92/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
+    var logo = new THREE.Mesh(new THREE.PlaneGeometry(3.62,3.62/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
     logo.position.z=.198; core.add(logo);
-    var halo = new THREE.Mesh(new THREE.TorusGeometry(2.2,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
+    var halo = new THREE.Mesh(new THREE.TorusGeometry(2.04,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
     halo.scale.y=.39; halo.position.z=-.02; core.add(halo);
 
     function labelTexture(title,subtitle,accent){
@@ -59,16 +59,16 @@
     }
 
     var specs=[
-      {title:"DIGITAL MARKETING",sub:"Social. Content. Advertising.",pos:[-2.72,1.66,.05],accent:"#38a8ff",glow:0x168fff},
-      {title:"MARKETPLACE",sub:"Facebook Marketplace. OfferUp.",pos:[2.72,1.66,-.12],accent:"#42d6c5",glow:0x20cdb7},
-      {title:"OPERATIONS",sub:"Inventory. Records. Admin.",pos:[-2.72,-1.66,-.12],accent:"#a9c8e8",glow:0x8cb9e8},
-      {title:"LOCAL SEO",sub:"Google profile. Local search.",pos:[2.72,-1.66,.05],accent:"#9d91ff",glow:0x8174ff}
+      {title:"DIGITAL MARKETING",sub:"Social. Content. Advertising.",pos:[-3.48,1.72,.05],accent:"#38a8ff",glow:0x168fff},
+      {title:"MARKETPLACE",sub:"Facebook Marketplace. OfferUp.",pos:[3.48,1.72,-.12],accent:"#42d6c5",glow:0x20cdb7},
+      {title:"OPERATIONS",sub:"Inventory. Records. Admin.",pos:[-3.48,-1.72,-.12],accent:"#a9c8e8",glow:0x8cb9e8},
+      {title:"LOCAL SEO",sub:"Google profile. Local search.",pos:[3.48,-1.72,.05],accent:"#9d91ff",glow:0x8174ff}
     ];
     specs.forEach(function(s){
       var n=new THREE.Group(); n.position.set(s.pos[0],s.pos[1],s.pos[2]);
       var m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(s.glow),metalness:.58,roughness:.24,clearcoat:1,clearcoatRoughness:.18,emissive:new THREE.Color(s.glow),emissiveIntensity:.18});
-      n.add(new THREE.Mesh(new THREE.BoxGeometry(2.28,1.04,.2),m));
-      var label=new THREE.Mesh(new THREE.PlaneGeometry(2.20,.96),new THREE.MeshBasicMaterial({map:labelTexture(s.title,s.sub,s.accent),toneMapped:false}));
+      n.add(new THREE.Mesh(new THREE.BoxGeometry(2.34,1.12,.24),m));
+      var label=new THREE.Mesh(new THREE.PlaneGeometry(2.26,1.04),new THREE.MeshBasicMaterial({map:labelTexture(s.title,s.sub,s.accent),toneMapped:false}));
       label.position.z=.106; n.add(label);
       var light=new THREE.PointLight(s.glow,2.2,3.2); light.position.set(0,0,.5); n.add(light); world.add(n);
       var side=s.pos[0]>0?1:-1, vert=s.pos[1]>0?1:-1;
@@ -77,15 +77,15 @@
     });
 
     var orbitalMat=new THREE.MeshStandardMaterial({color:0x8fc8f5,metalness:.8,roughness:.2,emissive:0x174b7c,emissiveIntensity:.65});
-    var orbitA=new THREE.Mesh(new THREE.TorusGeometry(3.45,.018,10,200),orbitalMat); orbitA.rotation.set(1.02,.2,-.28); world.add(orbitA);
-    var orbitB=new THREE.Mesh(new THREE.TorusGeometry(3.15,.012,8,200),orbitalMat); orbitB.rotation.set(.32,1.08,.38); world.add(orbitB);
+    var orbitA=new THREE.Mesh(new THREE.TorusGeometry(4.05,.018,10,200),orbitalMat); orbitA.rotation.set(1.02,.2,-.28); world.add(orbitA);
+    var orbitB=new THREE.Mesh(new THREE.TorusGeometry(3.72,.012,8,200),orbitalMat); orbitB.rotation.set(.32,1.08,.38); world.add(orbitB);
 
     var count=190, pos=new Float32Array(count*3);
     for(var i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*8.2;pos[i*3+1]=(Math.random()-.5)*5.4;pos[i*3+2]=(Math.random()-.5)*2.5-.9;}
     var pg=new THREE.BufferGeometry(); pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
     var particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xb8dcff,size:.022,transparent:true,opacity:.72,sizeAttenuation:true})); world.add(particles);
 
-    host.classList.add("webgl-ready");
+    host.classList.add("webgl-ready");\n    host.setAttribute("data-hero-renderer","webgl-active");
     var px=0,py=0,tx=0,ty=0;
     renderer.domElement.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*.12;ty=((e.clientY-r.top)/r.height-.5)*.09;});
     renderer.domElement.addEventListener("pointerleave",function(){tx=0;ty=0;});
@@ -99,6 +99,6 @@
     var ro=new ResizeObserver(function(){var nw=host.clientWidth,nh=host.clientHeight;if(!nw||!nh)return;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);});
     ro.observe(host);
   } catch(err) {
-    console.warn("3D hero could not initialize; the HTML fallback remains visible.",err);
+    host.setAttribute("data-hero-renderer","fallback");\n    console.error("3D hero initialization failed; using accessible HTML fallback.",err);
   }
 })();
