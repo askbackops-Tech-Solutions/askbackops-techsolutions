@@ -3282,3 +3282,14 @@ ol {
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr!important;gap:20px!important}.hero-inner>.hero-ecosystem{width:min(100%,620px)!important;max-width:620px!important;aspect-ratio:1.38/1!important;justify-self:center!important;margin:4px auto 0!important}}
 @media(max-width:520px){.hero-inner>.hero-ecosystem{width:100%!important;aspect-ratio:1.12/1!important}.hero-ecosystem:not(.webgl-ready) .ecosystem-core{width:44%!important;padding:6px!important}.hero-ecosystem:not(.webgl-ready) .ecosystem-node{width:28%!important;min-height:94px!important;padding:8px!important;gap:4px!important}.hero-ecosystem:not(.webgl-ready) .ecosystem-node-kicker{font-size:.48rem!important}.hero-ecosystem:not(.webgl-ready) .ecosystem-node-title{font-size:.68rem!important}.hero-ecosystem:not(.webgl-ready) .ecosystem-node-copy{font-size:.56rem!important}}
 @media(prefers-reduced-motion:reduce){.hero-ecosystem .hero-3d-canvas{cursor:default!important}}
+
+
+/* Readability correction: the process section now uses dark text on its light background. */
+.process .section-head h2{color:#14243b!important}
+.process .section-lead{color:#53657c!important}
+.process .eyebrow{color:#2478c8!important}
+.process .step-num{-webkit-text-stroke:1px #71839a!important}
+.process .steps h3{color:#172b45!important}
+.process .steps p{color:#53657c!important}
+.process .steps li{border-top-color:rgba(57,91,128,.24)!important}
+.process .steps li::before{background:linear-gradient(90deg,rgba(30,144,255,.7),rgba(100,140,180,.2) 72%,transparent)!important}
