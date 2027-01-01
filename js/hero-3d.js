@@ -9,7 +9,9 @@
   if (!host) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
-    var THREE;\n    try { THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"); }\n    catch (primaryError) { THREE = await import("https://unpkg.com/three@0.160.1/build/three.module.js"); }
+    var THREE;
+    try { THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"); }
+    catch (primaryError) { THREE = await import("https://unpkg.com/three@0.160.1/build/three.module.js"); }
     var w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
     var renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -85,7 +87,8 @@
     var pg=new THREE.BufferGeometry(); pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
     var particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xb8dcff,size:.022,transparent:true,opacity:.72,sizeAttenuation:true})); world.add(particles);
 
-    host.classList.add("webgl-ready");\n    host.setAttribute("data-hero-renderer","webgl-active");
+    host.classList.add("webgl-ready");
+    host.setAttribute("data-hero-renderer","webgl-active");
     var px=0,py=0,tx=0,ty=0;
     renderer.domElement.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*.12;ty=((e.clientY-r.top)/r.height-.5)*.09;});
     renderer.domElement.addEventListener("pointerleave",function(){tx=0;ty=0;});
@@ -99,6 +102,7 @@
     var ro=new ResizeObserver(function(){var nw=host.clientWidth,nh=host.clientHeight;if(!nw||!nh)return;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);});
     ro.observe(host);
   } catch(err) {
-    host.setAttribute("data-hero-renderer","fallback");\n    console.error("3D hero initialization failed; using accessible HTML fallback.",err);
+    host.setAttribute("data-hero-renderer","fallback");
+    console.error("3D hero initialization failed; using accessible HTML fallback.",err);
   }
 })();
