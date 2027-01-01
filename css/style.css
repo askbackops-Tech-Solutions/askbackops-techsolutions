@@ -3415,3 +3415,50 @@ ol {
 @media(max-width:860px){
   .about .about-body{padding:24px!important}
 }
+
+
+/* Exact About copy panel: refined brand treatment, without changing its copy or layout. */
+.about .about-body{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  padding:clamp(28px,3.2vw,42px)!important;
+  border:1px solid rgba(120,153,190,.52)!important;
+  border-left:4px solid #1E90FF!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(30,144,255,.11),transparent 38%),
+    linear-gradient(145deg,#F8FAFD 0%,#EDF2F8 54%,#F7F9FC 100%)!important;
+  box-shadow:0 22px 48px rgba(10,22,48,.12),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.about .about-body::before{
+  content:"";position:absolute;z-index:-1;top:0;right:0;width:42%;height:3px;
+  background:linear-gradient(90deg,transparent,#1E90FF 48%,#C9CED6);
+}
+.about .about-body::after{
+  content:"";position:absolute;z-index:-1;right:-72px;top:-82px;width:190px;height:190px;
+  border:1px solid rgba(30,144,255,.16);border-radius:50%;
+  box-shadow:0 0 0 15px rgba(30,144,255,.035),0 0 0 32px rgba(10,22,48,.018);
+  pointer-events:none;
+}
+.about .about-body p{
+  position:relative;z-index:1;
+  color:#23364E!important;
+  font-size:clamp(.98rem,1.03vw,1.08rem)!important;
+  line-height:1.85!important;
+  font-weight:500!important;
+  letter-spacing:.002em!important;
+}
+.about .about-body .about-note{
+  position:relative;z-index:1;
+  margin-top:25px!important;
+  padding:20px 0 0!important;
+  border-top:1px solid rgba(85,119,157,.34)!important;
+  color:#405873!important;
+  font-size:clamp(.9rem,.96vw,1rem)!important;
+  line-height:1.7!important;
+  font-weight:550!important;
+}
+@media(max-width:860px){
+  .about .about-body{padding:25px!important}
+}
