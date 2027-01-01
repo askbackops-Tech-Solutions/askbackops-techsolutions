@@ -33,17 +33,8 @@
 
     var metal = new THREE.MeshPhysicalMaterial({color:0x16395f,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.16,emissive:0x061a32,emissiveIntensity:.55});
     var faceMat = new THREE.MeshPhysicalMaterial({color:0x0b2340,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.14,emissive:0x09294a,emissiveIntensity:.32});
-    var core = new THREE.Group(); world.add(core);
-    core.add(new THREE.Mesh(new THREE.BoxGeometry(4.42,1.58,.34),metal));
-    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(4.30,1.46,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
-
-    var tex = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true;
-    var logo = new THREE.Mesh(new THREE.PlaneGeometry(4.12,4.12/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
-    logo.position.z=.198; core.add(logo);
-    var halo = new THREE.Mesh(new THREE.TorusGeometry(2.04,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
-    halo.scale.y=.39; halo.position.z=-.02; core.add(halo);
+    // The official logo is displayed once by the HTML centre card.
+    // Do not draw a second copy or an opaque rectangular backing in WebGL.
 
     function labelTexture(title,subtitle,accent){
       var c=document.createElement("canvas"); c.width=2048; c.height=1024;
@@ -80,7 +71,7 @@
     var clock=new THREE.Clock();
     function animate(){
       requestAnimationFrame(animate); var t=clock.getElapsedTime();
-      if(!reduced){px+=(tx-px)*.035;py+=(ty-py)*.035;world.rotation.y=Math.sin(t*.22)*.025+px;world.rotation.x=Math.sin(t*.17)*.018+py;orbitA.rotation.z+=.0008;orbitB.rotation.x-=.00055;particles.rotation.y=t*.014;core.position.y=Math.sin(t*.8)*.025;}
+      if(!reduced){px+=(tx-px)*.035;py+=(ty-py)*.035;world.rotation.y=Math.sin(t*.22)*.025+px;world.rotation.x=Math.sin(t*.17)*.018+py;orbitA.rotation.z+=.0008;orbitB.rotation.x-=.00055;particles.rotation.y=t*.014;world.position.y=Math.sin(t*.8)*.025;}
       renderer.render(scene,camera);
     }
     animate();

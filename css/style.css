@@ -3419,3 +3419,31 @@ ol {
 @media(max-width:860px){
   .about .about-body{padding:25px!important}
 }
+
+
+/* HERO LOGO CLEANUP — one official logo only, with no opaque rectangular plate. */
+.hero-ecosystem > .ecosystem-core,
+.hero-ecosystem.webgl-ready > .ecosystem-core {
+  display:flex!important;
+  top:50%!important;
+  left:50%!important;
+  width:48%!important;
+  height:auto!important;
+  aspect-ratio:1100 / 361!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:translate(-50%,-50%)!important;
+}
+.hero-ecosystem > .ecosystem-core img,
+.hero-ecosystem.webgl-ready > .ecosystem-core img {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.24)) drop-shadow(0 0 12px rgba(104,174,235,.20))!important;
+}
