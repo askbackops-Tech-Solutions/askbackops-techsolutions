@@ -15,7 +15,7 @@
   try {
     var THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
     var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -26,7 +26,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34, host.clientWidth / host.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 9.2);
+    camera.position.set(0, 0, 11.6);
 
     scene.add(new THREE.AmbientLight(0xc8ddf5, 1.45));
     var key = new THREE.PointLight(0x6db8ff, 24, 18);
@@ -37,6 +37,7 @@
     scene.add(rim);
 
     var world = new THREE.Group();
+    world.scale.setScalar(0.94);
     scene.add(world);
 
     var metal = new THREE.MeshPhysicalMaterial({
@@ -84,21 +85,23 @@
     // Crisp label panels: their text is rendered to canvas, not approximated with icons.
     function labelTexture(title, subtitle) {
       var canvas = document.createElement("canvas");
-      canvas.width = 640; canvas.height = 300;
+      canvas.width = 1024; canvas.height = 480;
       var ctx = canvas.getContext("2d");
-      var grad = ctx.createLinearGradient(0, 0, 640, 300);
+      var grad = ctx.createLinearGradient(0, 0, 1024, 480);
       grad.addColorStop(0, "#173b62"); grad.addColorStop(1, "#091a30");
       ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.roundRect(7, 7, 626, 286, 30); ctx.fill();
-      ctx.strokeStyle = "rgba(178,215,250,.7)"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(8, 8, 624, 284, 29); ctx.stroke();
-      ctx.fillStyle = "#a9d5ff"; ctx.font = "700 25px Arial";
-      ctx.fillText("BACK OPS  /  CONNECTED SUPPORT", 36, 64);
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 39px Arial";
-      ctx.fillText(title, 36, 151);
-      ctx.fillStyle = "#c1d3e7"; ctx.font = "400 25px Arial";
-      ctx.fillText(subtitle, 36, 204);
-      ctx.fillStyle = "#4ca8ff"; ctx.fillRect(36, 237, 94, 5);
+      ctx.beginPath(); ctx.roundRect(10, 10, 1004, 460, 34); ctx.fill();
+      ctx.strokeStyle = "rgba(178,215,250,.78)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(11, 11, 1002, 458, 33); ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#bfe0ff"; ctx.font = "700 34px Arial";
+      ctx.fillText("BACK OPS  /  CONNECTED SUPPORT", 58, 105, 900);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 58px Arial";
+      ctx.fillText(title, 58, 238, 900);
+      ctx.fillStyle = "#d7e5f5"; ctx.font = "400 36px Arial";
+      ctx.fillText(subtitle, 58, 320, 900);
+      ctx.fillStyle = "#58b0ff"; ctx.fillRect(58, 378, 140, 7);
       var texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       return texture;
@@ -115,12 +118,12 @@
       var group = new THREE.Group();
       group.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
       var panel = new THREE.Mesh(
-        new THREE.BoxGeometry(1.52, 0.72, 0.11),
+        new THREE.BoxGeometry(1.72, 0.84, 0.11),
         new THREE.MeshPhysicalMaterial({ color: spec.color, metalness: 0.48, roughness: 0.3, clearcoat: 1 })
       );
       group.add(panel);
       var label = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.46, 0.685),
+        new THREE.PlaneGeometry(1.66, 0.78),
         new THREE.MeshBasicMaterial({ map: labelTexture(spec.title, spec.sub), toneMapped: false })
       );
       label.position.z = 0.061;
@@ -163,8 +166,8 @@
     renderer.domElement.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
       var rect = host.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.32;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.24;
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.16;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.12;
     });
     renderer.domElement.addEventListener("pointerleave", function () { targetX = 0; targetY = 0; });
 
@@ -190,18 +193,18 @@
       var t = clock.getElapsedTime();
       pointerX += (targetX - pointerX) * 0.035;
       pointerY += (targetY - pointerY) * 0.035;
-      world.rotation.y = pointerX + Math.sin(t * 0.22) * 0.035 + scrollProgress * 0.3;
-      world.rotation.x = pointerY + Math.cos(t * 0.18) * 0.025 - scrollProgress * 0.16;
-      world.rotation.z = Math.sin(t * 0.13) * 0.018 + scrollProgress * 0.08;
+      world.rotation.y = pointerX + Math.sin(t * 0.22) * 0.035 + scrollProgress * 0.16;
+      world.rotation.x = pointerY + Math.cos(t * 0.18) * 0.018 - scrollProgress * 0.08;
+      world.rotation.z = Math.sin(t * 0.13) * 0.01 + scrollProgress * 0.035;
       core.position.y = Math.sin(t * 0.75) * 0.045;
       nodes.forEach(function (node, i) {
         node.position.y = specs[i].pos[1] + Math.sin(t * 0.7 + i * 1.4) * 0.045;
-        node.rotation.y = Math.sin(t * 0.35 + i) * 0.035;
+        node.rotation.y = Math.sin(t * 0.35 + i) * 0.015;
       });
       orbitA.rotation.z += 0.00055;
       orbitB.rotation.x += 0.00035;
       particles.rotation.y = t * 0.012;
-      camera.position.z = 9.2 + scrollProgress * 0.42;
+      camera.position.z = 11.6 + scrollProgress * 0.22;
       renderer.render(scene, camera);
     }
     animate();
