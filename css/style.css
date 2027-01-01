@@ -3063,3 +3063,19 @@ ol {
 @keyframes service-panel-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.service-toggle{padding:19px 18px;gap:7px 13px}.service-toggle-indicator{width:34px;height:34px;flex-basis:34px}.service-panel{grid-template-columns:1fr;gap:4px;padding:5px 18px 23px}.service-panel-visual .service-visual{position:relative;top:auto;height:175px;margin:17px 0 0}.service-panel-content{padding-top:13px}}
 @media(prefers-reduced-motion:reduce){.service-panel{animation:none}.service-toggle-indicator,.service-toggle-indicator::after{transition:none}}
+
+
+/* Clear discovery cues make the service accordion self-explanatory. */
+.service-explore-cue{display:flex;align-items:center;gap:14px;max-width:1060px;margin:0 auto 17px;padding:14px 18px;border:1px solid #D9E6F3;border-radius:13px;background:linear-gradient(100deg,#F2F7FC,#FBFDFF);color:var(--navy-900)}
+.service-explore-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#E2EFFB;color:#176DB5;font-size:1.35rem;font-weight:700}
+.service-explore-cue strong,.service-explore-cue small{display:block}
+.service-explore-cue strong{font-size:.92rem;line-height:1.35}
+.service-explore-cue small{margin-top:2px;color:var(--ink-soft);font-size:.82rem;line-height:1.45}
+.service-explore-action{margin-left:auto;color:#276FAE;font-size:.65rem;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.service-toggle-hint{grid-column:1;display:flex;align-items:center;gap:7px;margin-top:3px;color:#2876B8;font-size:.66rem;font-weight:800;letter-spacing:.105em;line-height:1.35}
+.service-hint-arrow{font-size:1rem;line-height:1}
+.service-toggle-indicator{grid-column:2;grid-row:2 / span 2}
+.services .service-accordion:first-child .service-toggle-indicator{animation:service-invite-pulse 2.6s ease-in-out infinite}
+@keyframes service-invite-pulse{0%,100%{box-shadow:0 0 0 0 rgba(42,126,190,0)}50%{box-shadow:0 0 0 7px rgba(42,126,190,.12)}}
+@media(max-width:760px){.service-explore-cue{align-items:flex-start;gap:10px;padding:12px}.service-explore-action{display:none}.service-explore-cue small{font-size:.78rem}.service-toggle-hint{font-size:.59rem;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.services .service-accordion:first-child .service-toggle-indicator{animation:none}}
