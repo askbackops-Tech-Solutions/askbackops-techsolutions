@@ -2982,3 +2982,58 @@ ol {
 .hero-inner > .hero-ecosystem {
   max-width: 530px;
 }
+
+
+/* TRUE WEBGL HERO — graceful fallback keeps the CSS ecosystem visible if WebGL/CDN is unavailable. */
+.hero-ecosystem > .hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.hero-ecosystem.webgl-ready > :not(.hero-3d-canvas) { display: none; }
+.hero-ecosystem.webgl-ready::before { inset: 8%; opacity: .9; }
+.hero-ecosystem.webgl-ready::after { border-color: rgba(206,224,246,.24); }
+.hero-ecosystem.webgl-ready { transform-style: preserve-3d; }
+.hero-ecosystem.webgl-ready .hero-3d-canvas { cursor: grab; }
+.hero-ecosystem.webgl-ready .hero-3d-canvas:active { cursor: grabbing; }
+
+/* Scroll-led entrance: content reveals as the visitor moves through the story. */
+.js-reveal-ready .service,
+.js-reveal-ready .challenge-card,
+.js-reveal-ready .about-fact,
+.js-reveal-ready .process-step,
+.js-reveal-ready .industry-card {
+  opacity: 0;
+  transform: translate3d(0,24px,0);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.js-reveal-ready .is-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+.js-reveal-ready .service:nth-child(2),
+.js-reveal-ready .challenge-card:nth-child(2) { transition-delay: .08s; }
+.js-reveal-ready .service:nth-child(3),
+.js-reveal-ready .challenge-card:nth-child(3) { transition-delay: .16s; }
+.js-reveal-ready .service:nth-child(4),
+.js-reveal-ready .challenge-card:nth-child(4) { transition-delay: .24s; }
+.js-reveal-ready .service:nth-child(n+5) { transition-delay: .12s; }
+@media (max-width: 760px) {
+  .hero-ecosystem.webgl-ready { width: min(100%,460px); margin-left: auto; }
+  .hero-ecosystem.webgl-ready .hero-3d-canvas { touch-action: pan-y; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal-ready .service,
+  .js-reveal-ready .challenge-card,
+  .js-reveal-ready .about-fact,
+  .js-reveal-ready .process-step,
+  .js-reveal-ready .industry-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
