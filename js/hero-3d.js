@@ -61,17 +61,17 @@
     }
 
     var specs=[
-      {title:"DIGITAL MARKETING",sub:"Social. Content. Advertising.",pos:[-3.48,1.72,.05],accent:"#38a8ff",glow:0x168fff},
-      {title:"MARKETPLACE",sub:"Facebook Marketplace. OfferUp.",pos:[3.48,1.72,-.12],accent:"#42d6c5",glow:0x20cdb7},
-      {title:"OPERATIONS",sub:"Inventory. Records. Admin.",pos:[-3.48,-1.72,-.12],accent:"#a9c8e8",glow:0x8cb9e8},
-      {title:"LOCAL SEO",sub:"Google profile. Local search.",pos:[3.48,-1.72,.05],accent:"#9d91ff",glow:0x8174ff}
+      {title:"DIGITAL MARKETING",sub:"Social. Content. Advertising.",pos:[-3.42,1.82,.05],accent:"#38a8ff",glow:0x168fff},
+      {title:"MARKETPLACE",sub:"Facebook Marketplace. OfferUp.",pos:[3.42,1.82,-.12],accent:"#42d6c5",glow:0x20cdb7},
+      {title:"OPERATIONS",sub:"Inventory. Records. Admin.",pos:[-3.42,-1.82,-.12],accent:"#a9c8e8",glow:0x8cb9e8},
+      {title:"LOCAL SEO",sub:"Google profile. Local search.",pos:[3.42,-1.82,.05],accent:"#9d91ff",glow:0x8174ff}
     ];
     specs.forEach(function(s){
       var n=new THREE.Group(); n.position.set(s.pos[0],s.pos[1],s.pos[2]);
       var m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(s.glow),metalness:.58,roughness:.24,clearcoat:1,clearcoatRoughness:.18,emissive:new THREE.Color(s.glow),emissiveIntensity:.18});
-      n.add(new THREE.Mesh(new THREE.BoxGeometry(2.34,1.12,.24),m));
-      var label=new THREE.Mesh(new THREE.PlaneGeometry(2.26,1.04),new THREE.MeshBasicMaterial({map:labelTexture(s.title,s.sub,s.accent),toneMapped:false}));
-      label.position.z=.106; n.add(label);
+      n.add(new THREE.Mesh(new THREE.BoxGeometry(2.62,1.24,.24),m));
+      var label=new THREE.Mesh(new THREE.PlaneGeometry(2.54,1.16),new THREE.MeshBasicMaterial({map:labelTexture(s.title,s.sub,s.accent),toneMapped:false}));
+      label.position.z=.145; n.add(label);
       var light=new THREE.PointLight(s.glow,2.2,3.2); light.position.set(0,0,.5); n.add(light); world.add(n);
       var side=s.pos[0]>0?1:-1, vert=s.pos[1]>0?1:-1;
       var path=new THREE.QuadraticBezierCurve3(new THREE.Vector3(side*2.12,vert*.73,-.12),new THREE.Vector3(side*2.18,vert*1.05,-.25),new THREE.Vector3(side*1.62,vert*1.18,-.12));
