@@ -3356,3 +3356,126 @@ ol {
  .hero-ecosystem.webgl-ready .ecosystem-node-copy{font-size:.68rem!important}
  .hero-ecosystem.webgl-ready .ecosystem-node-kicker{font-size:.5rem!important}
 }
+
+
+/* HERO ART DIRECTION 02 — restrained service colour coding, stronger brand contrast */
+.hero-ecosystem{
+  max-width:760px;
+  aspect-ratio:1.22 / 1;
+  isolation:isolate;
+}
+.hero-ecosystem::before{
+  inset:12%;
+  background:radial-gradient(ellipse,rgba(30,144,255,.20),rgba(15,43,75,.10) 48%,transparent 72%);
+  filter:blur(34px);
+}
+.hero-ecosystem::after{
+  inset:4%;
+  border-color:rgba(167,198,229,.14);
+  box-shadow:0 0 0 20px rgba(167,198,229,.018),0 0 0 42px rgba(167,198,229,.012);
+}
+.hero-ecosystem .ecosystem-orbit{
+  opacity:.18!important;
+  border-color:rgba(135,184,230,.45)!important;
+  pointer-events:none;
+}
+.hero-ecosystem .ecosystem-core{
+  width:62%;
+  padding:clamp(14px,1.8vw,24px);
+  border-radius:20px;
+  background:linear-gradient(145deg,#07182D 0%,#102C4B 52%,#071426 100%)!important;
+  border:1px solid rgba(157,205,246,.85)!important;
+  box-shadow:0 26px 65px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.10),0 0 34px rgba(30,144,255,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.hero-ecosystem .ecosystem-core img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.22));
+}
+.hero-ecosystem .ecosystem-node{
+  width:40%;
+  min-height:132px!important;
+  gap:9px;
+  padding:20px 21px!important;
+  border-radius:16px;
+  border:1px solid rgba(164,198,230,.62)!important;
+  background:linear-gradient(145deg,rgba(16,39,66,.98),rgba(5,17,33,.99))!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.13)!important;
+  position:absolute;
+  overflow:hidden;
+}
+.hero-ecosystem .ecosystem-node::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;width:4px;
+  background:var(--service-accent,#1E90FF);
+  box-shadow:0 0 18px var(--service-accent,#1E90FF);
+}
+.hero-ecosystem .ecosystem-node::after{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;right:-55px;top:-65px;
+  border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--service-accent,#1E90FF) 45%,transparent);
+  box-shadow:0 0 0 12px color-mix(in srgb,var(--service-accent,#1E90FF) 7%,transparent);
+  pointer-events:none;
+}
+.hero-ecosystem .ecosystem-node-social{
+  --service-accent:#35A8FF;
+  border-color:rgba(53,168,255,.78)!important;
+  background:linear-gradient(135deg,rgba(17,65,105,.99),rgba(5,22,43,.99))!important;
+}
+.hero-ecosystem .ecosystem-node-market{
+  --service-accent:#39D6C0;
+  border-color:rgba(57,214,192,.68)!important;
+  background:linear-gradient(135deg,rgba(12,65,68,.99),rgba(5,25,39,.99))!important;
+}
+.hero-ecosystem .ecosystem-node-local{
+  --service-accent:#9B91FF;
+  border-color:rgba(155,145,255,.68)!important;
+  background:linear-gradient(135deg,rgba(48,43,91,.99),rgba(13,20,43,.99))!important;
+}
+.hero-ecosystem .ecosystem-node-ops{
+  --service-accent:#B9C9DA;
+  border-color:rgba(185,201,218,.68)!important;
+  background:linear-gradient(135deg,rgba(49,66,85,.99),rgba(13,27,44,.99))!important;
+}
+.hero-ecosystem .ecosystem-node-kicker{
+  position:relative;z-index:1;
+  color:var(--service-accent)!important;
+  font-size:clamp(.62rem,.78vw,.74rem)!important;
+  font-weight:800;letter-spacing:.12em;
+}
+.hero-ecosystem .ecosystem-node-title{
+  position:relative;z-index:1;
+  color:#fff!important;
+  font-size:clamp(1.02rem,1.55vw,1.34rem)!important;
+  font-weight:800;letter-spacing:.005em;line-height:1.22;
+  text-shadow:0 1px 8px rgba(0,0,0,.25);
+}
+.hero-ecosystem .ecosystem-node-copy{
+  position:relative;z-index:1;
+  color:#F0F5FB!important;
+  font-size:clamp(.8rem,1.02vw,.96rem)!important;
+  font-weight:500;line-height:1.5;
+  max-width:30ch;
+}
+.hero-ecosystem .ecosystem-caption{
+  color:#D0DDED!important;
+  font-size:.68rem;letter-spacing:.17em;
+  text-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+@media(max-width:980px){
+ .hero-ecosystem{max-width:680px}
+ .hero-ecosystem .ecosystem-node{width:41%;min-height:122px!important;padding:16px 17px!important}
+}
+@media(max-width:600px){
+ .hero-ecosystem{aspect-ratio:1 / 1;max-width:500px}
+ .hero-ecosystem .ecosystem-core{width:60%;padding:9px;border-radius:13px}
+ .hero-ecosystem .ecosystem-node{width:44%;min-height:105px!important;padding:12px 13px!important;gap:6px;border-radius:12px}
+ .hero-ecosystem .ecosystem-node-kicker{font-size:.52rem!important;letter-spacing:.08em}
+ .hero-ecosystem .ecosystem-node-title{font-size:.82rem!important}
+ .hero-ecosystem .ecosystem-node-copy{font-size:.67rem!important;line-height:1.4}
+ .hero-ecosystem .ecosystem-caption{font-size:.5rem;letter-spacing:.1em}
+}
