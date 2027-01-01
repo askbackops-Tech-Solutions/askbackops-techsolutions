@@ -31,37 +31,10 @@
     var cyan = new THREE.PointLight(0x27d7ef,13,13); cyan.position.set(0,2.8,2.5); scene.add(cyan);
     var world = new THREE.Group(); scene.add(world);
 
-    var metal = new THREE.MeshPhysicalMaterial({color:0x16395f,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.16,emissive:0x061a32,emissiveIntensity:.55});
-    var faceMat = new THREE.MeshPhysicalMaterial({color:0x0b2340,metalness:.48,roughness:.24,clearcoat:1,clearcoatRoughness:.14,emissive:0x09294a,emissiveIntensity:.32});
-    var core = new THREE.Group(); world.add(core);
-    core.add(new THREE.Mesh(new THREE.BoxGeometry(4.42,1.58,.34),metal));
-    var coreFace = new THREE.Mesh(new THREE.BoxGeometry(4.30,1.46,.055),faceMat); coreFace.position.z=.16; core.add(coreFace);
-
-    var tex = await new THREE.TextureLoader().loadAsync("assets/img/logo-lockup.webp");
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true;
-    var logo = new THREE.Mesh(new THREE.PlaneGeometry(4.12,4.12/(1100/361)),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
-    logo.position.z=.198; core.add(logo);
-    var halo = new THREE.Mesh(new THREE.TorusGeometry(2.04,.018,10,160),new THREE.MeshBasicMaterial({color:0x55b5ff,transparent:true,opacity:.82}));
-    halo.scale.y=.39; halo.position.z=-.02; core.add(halo);
-
-    function labelTexture(title,subtitle,accent){
-      var c=document.createElement("canvas"); c.width=2048; c.height=1024;
-      var x=c.getContext("2d"), g=x.createLinearGradient(0,0,2048,1024);
-      g.addColorStop(0,"#183f67"); g.addColorStop(1,"#07182d");
-      x.fillStyle=g; x.beginPath(); x.roundRect(18,18,2012,988,74); x.fill();
-      x.strokeStyle=accent; x.lineWidth=12; x.beginPath(); x.roundRect(26,26,1996,972,68); x.stroke();
-      x.fillStyle=accent; x.fillRect(112,140,250,18);
-      x.textAlign="left"; x.textBaseline="alphabetic"; x.fillStyle="#fff";
-      x.font="800 252px Arial,sans-serif"; x.fillText(title,112,520,1810);
-      x.fillStyle="#e5f1ff"; x.font="600 142px Arial,sans-serif"; x.fillText(subtitle,112,735,1810);
-      var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
-      t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter; t.generateMipmaps=true;
-      return t;
-    }
-
-    // HTML service panels are the single visible set. Removing duplicate
-    // canvas-rendered panels prevents misaligned cards peeking out behind them.
+    // The official logo is rendered only by the HTML .ecosystem-core element.
+    // Do not create a second logo texture or backing plate in WebGL: the
+    // duplicated 3D layer caused the oversized text and dark rectangle
+    // to protrude from behind the visible logo card.
 
     var orbitalMat=new THREE.MeshStandardMaterial({color:0x8fc8f5,metalness:.8,roughness:.2,emissive:0x174b7c,emissiveIntensity:.65});
     var orbitA=new THREE.Mesh(new THREE.TorusGeometry(4.05,.018,10,200),orbitalMat); orbitA.rotation.set(1.02,.2,-.28); world.add(orbitA);
@@ -80,7 +53,7 @@
     var clock=new THREE.Clock();
     function animate(){
       requestAnimationFrame(animate); var t=clock.getElapsedTime();
-      if(!reduced){px+=(tx-px)*.035;py+=(ty-py)*.035;world.rotation.y=Math.sin(t*.22)*.025+px;world.rotation.x=Math.sin(t*.17)*.018+py;orbitA.rotation.z+=.0008;orbitB.rotation.x-=.00055;particles.rotation.y=t*.014;core.position.y=Math.sin(t*.8)*.025;}
+      if(!reduced){px+=(tx-px)*.035;py+=(ty-py)*.035;world.rotation.y=Math.sin(t*.22)*.025+px;world.rotation.x=Math.sin(t*.17)*.018+py;orbitA.rotation.z+=.0008;orbitB.rotation.x-=.00055;particles.rotation.y=t*.014;}
       renderer.render(scene,camera);
     }
     animate();
